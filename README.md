@@ -188,17 +188,33 @@ pm2 save
 
 **1. Подготовьте `.env`:**
 
-```bash
-# Скопируйте пример и заполните BOT_TOKEN и ADMIN_CHAT_ID
-cp .env.example .env
-```
-
-Если `.env.example` отсутствует, создайте `.env` вручную:
-
 ```env
-BOT_TOKEN=ваш_токен_бота
-ADMIN_CHAT_ID=ваш_telegram_id
-# GROUP_CHAT_IDS=id1,id2   # опционально
+# Токен бота от @BotFather
+BOT_TOKEN=
+
+# Твой Telegram ID (узнать: @userinfobot)
+ADMIN_CHAT_ID=
+
+# ID групп для оповещений (через запятую, опционально)
+# Добавь бота в группу и напиши /id
+# Пример: GROUP_CHAT_IDS=-1001234567890,-1009876543210
+# GROUP_CHAT_IDS=
+
+# Предметы для отслеживания (через запятую)
+# Если оставить пустым — бот сам определит из личного кабинета
+MONITOR_SUBJECTS=
+
+# Интервал проверки в секундах (по умолч. 120, минимум 30)
+CHECK_INTERVAL_BASE=120
+
+# Файл с кукой (автоматически)
+COOKIE_FILE=cookie.txt
+
+# Файл состояния (автоматически)
+STATE_FILE=exams_state.json
+
+# Ошибок подряд до уведомления
+MAX_CONSECUTIVE_ERRORS=5
 ```
 
 **2. Запустите контейнер:**
@@ -236,15 +252,6 @@ cat logs/combined.log
 ```bash
 docker compose down      # остановить (данные сохраняются)
 docker compose restart   # перезапустить
-```
-
-### Структура файлов Docker
-
-```text
-egestatbot/
-├── Dockerfile            # Multi-stage сборка (builder → runner)
-├── docker-compose.yml    # Оркестрация сервиса и volumes
-└── .dockerignore         # Исключения для контекста сборки
 ```
 
 ---
